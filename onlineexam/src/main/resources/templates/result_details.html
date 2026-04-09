@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Result Details</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .paper {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0,255,255,0.2);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0,198,255,0.4);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 18px #00c6ff;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #00f2ff;
+            text-shadow: 0 0 10px #00f2ff;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 35px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 10px rgba(0,255,255,0.08);
+        }
+
+        .question p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .option.correct {
+            background: rgba(0,255,120,0.15);
+            color: #7CFFB2;
+            font-weight: bold;
+            border: 1px solid rgba(0,255,120,0.25);
+        }
+
+        .option.incorrect {
+            background: rgba(255,80,80,0.15);
+            color: #FF9B9B;
+            font-weight: bold;
+            border: 1px solid rgba(255,80,80,0.25);
+        }
+
+        .option.not-selected {
+            background: rgba(255,255,255,0.06);
+            color: #dddddd;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 25px;
+            margin-right: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .paper {
+                box-shadow: none;
+                background: white;
+                color: black;
+            }
+
+            .back-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <a th:href="@{/student/dashboard}" class="back-btn">← Dashboard</a>
+
+    <h1>⚡ Online Exam ⚡</h1>
+    <h2>Result Details</h2>
+
+    <p class="score">
+        Score:
+        <span th:text="${score}"></span> /
+        <span th:text="${total}"></span>
+    </p>
+
+    <div th:each="ans, stat : ${answers}" class="question">
+        <p><b th:text="'Q' + (${stat.index}+1) + '. ' + ${ans['question']}"></b></p>
+
+        <div th:class="${ans['optionA'] == ans['correctAnswer']} ? 'option correct' :
+                         (${ans['original']} == 'A' ? 'option incorrect' : 'option not-selected')">
+            <span class="icon" th:text="${ans['optionA'] == ans['correctAnswer']} ? '✅' : (${ans['original']} == 'A' ? '❌' : '')"></span>
+            <span th:text="'A. ' + ${ans['optionA']}"></span>
+        </div>
+
+        <div th:class="${ans['optionB'] == ans['correctAnswer']} ? 'option correct' :
+                         (${ans['original']} == 'B' ? 'option incorrect' : 'option not-selected')">
+            <span class="icon" th:text="${ans['optionB'] == ans['correctAnswer']} ? '✅' : (${ans['original']} == 'B' ? '❌' : '')"></span>
+            <span th:text="'B. ' + ${ans['optionB']}"></span>
+        </div>
+
+        <div th:class="${ans['optionC'] == ans['correctAnswer']} ? 'option correct' :
+                         (${ans['original']} == 'C' ? 'option incorrect' : 'option not-selected')">
+            <span class="icon" th:text="${ans['optionC'] == ans['correctAnswer']} ? '✅' : (${ans['original']} == 'C' ? '❌' : '')"></span>
+            <span th:text="'C. ' + ${ans['optionC']}"></span>
+        </div>
+
+        <div th:class="${ans['optionD'] == ans['correctAnswer']} ? 'option correct' :
+                         (${ans['original']} == 'D' ? 'option incorrect' : 'option not-selected')">
+            <span class="icon" th:text="${ans['optionD'] == ans['correctAnswer']} ? '✅' : (${ans['original']} == 'D' ? '❌' : '')"></span>
+            <span th:text="'D. ' + ${ans['optionD']}"></span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

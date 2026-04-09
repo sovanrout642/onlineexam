@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Join Exam</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #2c5364, #000);
+            color: white;
+        }
+        .container {
+            position: relative;
+            width: 380px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+        }
+        h2 { margin-bottom: 20px; color: #00f2ff; }
+        input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 10px; border: none; outline: none; }
+        button { width: 100%; padding: 12px; border-radius: 25px; border: none; cursor: pointer; font-weight: bold; background: linear-gradient(45deg, #00c6ff, #0072ff); color: white; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>⚡ Enter Exam ID ⚡</h2>
+    <form th:action="@{/student/take-exam}" method="post">
+        <input type="number" name="examId" placeholder="Enter Exam ID" required>
+        <button type="submit">🚀 Start Exam</button>
+    </form>
+    <p th:if="${error}" th:text="${error}" style="color:red; margin-top:10px;"></p>
+</div>
+</body>
+</html>

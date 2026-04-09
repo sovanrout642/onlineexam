@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exam Score</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow: hidden;
+        }
+
+        /* ✨ Background glow effect */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-radial-gradient(
+                circle,
+                rgba(0,255,255,0.07) 2px,
+                transparent 7px
+            );
+            animation: bgMove 12s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bgMove {
+            from { transform: translate(0,0); }
+            to { transform: translate(-180px,-180px); }
+        }
+
+        .score-box {
+            position: relative;
+            z-index: 2;
+            width: 420px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 22px;
+
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 0 30px rgba(0,255,255,0.25);
+            transition: 0.3s;
+        }
+
+        .score-box:hover {
+            box-shadow: 0 0 40px rgba(0,255,255,0.35);
+            transform: scale(1.01);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: #00f2ff;
+            text-shadow: 0 0 12px #00f2ff;
+        }
+
+        .score-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ffffff;
+        }
+
+        .score-number {
+            font-size: 34px;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 22px;
+            margin: 8px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 15px;
+
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            box-shadow: 0 0 12px rgba(0,198,255,0.5);
+            transition: 0.3s;
+        }
+
+        .buttons a:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 18px #00c6ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="score-box">
+    <h2>⚡ Exam Result ⚡</h2>
+
+    <p class="score-text">
+        Your Score:
+        <span class="score-number" th:text="${score}"></span>
+        /
+        <span class="score-number" th:text="${total}"></span>
+    </p>
+
+    <div class="buttons">
+        <a th:href="@{/student/view-details}">📄 View Details</a>
+        <a th:href="@{/student/dashboard}">🏠 Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

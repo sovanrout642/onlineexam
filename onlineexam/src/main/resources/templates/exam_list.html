@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exam List - Admin</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; }
+        .container { width: 80%; margin: auto; background: white; padding: 20px; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ccc; text-align: left; }
+        th { background: #007bff; color: white; }
+        a { padding: 5px 10px; background: green; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Exam List</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Time Duration (min)</th>
+            <th>View Results</th>
+        </tr>
+
+        <tr th:each="exam : ${exams}">
+            <td th:text="${exam.id}"></td>
+            <td th:text="${exam.title}"></td>
+            <td th:text="${exam.duration}"></td>
+            <td>
+                <a th:href="@{'/admin/exam-results/' + ${exam.id}}">View Results</a>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="/admin/dashboard">Back</a>
+</div>
+
+</body>
+</html>

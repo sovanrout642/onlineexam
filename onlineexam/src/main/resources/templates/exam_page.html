@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exam Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #2c5364, #000);
+            color: white;
+        }
+
+        /* 🔥 HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            padding: 15px;
+            text-align: center;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 10px rgba(0,255,255,0.3);
+            z-index: 10;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #00f2ff;
+            text-shadow: 0 0 10px #00f2ff;
+        }
+
+        /* 📦 CONTAINER */
+        .container {
+            width: 85%;
+            margin: 20px auto;
+        }
+
+        /* 🧠 QUESTION CARD */
+        .question-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+            transition: 0.3s;
+        }
+
+        .question-box:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 20px rgba(0,255,255,0.4);
+        }
+
+        .question-box h3 {
+            margin-bottom: 15px;
+        }
+
+        /* 🎯 OPTIONS */
+        label {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        label:hover {
+            background: rgba(0,255,255,0.1);
+        }
+
+        /* ❌ Hide default radio */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* ✅ Custom selected option */
+        input[type="radio"]:checked + span {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+        input[type="radio"]:checked + span::before {
+            content: "✔ ";
+            color: #00ffcc;
+        }
+
+        /* 🔘 SUBMIT BUTTON */
+        .submit-btn {
+            display: block;
+            width: 250px;
+            margin: 30px auto;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+
+            background: linear-gradient(45deg, #00c851, #00ffcc);
+            color: black;
+            font-weight: bold;
+
+            box-shadow: 0 0 15px #00ffcc;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #00ffcc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>⚡ Exam: <span th:text="${exam.title}"></span> ⚡</h2>
+</div>
+
+<div class="container">
+
+    <form th:action="@{/student/submit-exam}" method="post">
+
+        <input type="hidden" name="examId" th:value="${exam.id}">
+
+        <!-- QUESTIONS -->
+        <div th:each="q, i : ${questions}" class="question-box">
+
+            <h3>
+                Q<span th:text="${i.count}"></span>:
+                <span th:text="${q.questionText}"></span>
+            </h3>
+
+            <label>
+                <input type="radio" th:name="${#strings.toString(q.id)}" value="A" required>
+                <span th:text="${q.optionA}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${#strings.toString(q.id)}" value="B">
+                <span th:text="${q.optionB}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${#strings.toString(q.id)}" value="C">
+                <span th:text="${q.optionC}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${#strings.toString(q.id)}" value="D">
+                <span th:text="${q.optionD}"></span>
+            </label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">🚀 Submit Exam</button>
+
+    </form>
+
+</div>
+
+<script>
+    let warningCount = 0;
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            warningCount++;
+
+            if (warningCount >= 3) {
+                alert("❌ Too many tab switches! Exam submitted.");
+                document.querySelector("form").submit();
+            } else {
+                alert("⚠️ Don't switch tabs! Warning: " + warningCount + "/3");
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

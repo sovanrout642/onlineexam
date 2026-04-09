@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.08);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        /* Professional Search Box */
+        .search-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .search-wrapper input {
+            width: 250px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 12px;
+        }
+
+        th {
+            background: rgba(255,255,255,0.2);
+            font-size: 16px;
+        }
+
+        tr {
+            transition: 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+
+        td {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .score {
+            font-weight: bold;
+            font-size: 16px;
+            color: #00ffcc;
+        }
+
+        .btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            padding: 12px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #ff4b2b;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    📊 Your Exam Results
+</div>
+
+<div class="container">
+
+    <!-- Professional Search -->
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="🔍 Search Exam ID or Title..." onkeyup="filterTable()">
+    </div>
+
+    <!-- Results Table -->
+    <table id="resultsTable">
+        <thead>
+        <tr>
+            <th>Exam ID</th>
+            <th>Exam Title</th>
+            <th>Score</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="res : ${results}">
+            <td th:text="${res.exam.id}"></td>
+            <td th:text="${res.exam.title}"></td>
+            <td class="score" th:text="${res.score}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button class="btn" onclick="window.location.href='/student/dashboard'">
+        ⬅ Back to Dashboard
+    </button>
+
+</div>
+
+<script>
+    function filterTable() {
+        const input = document.getElementById("searchInput");
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById("resultsTable");
+        const tr = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) { // skip header
+            const tdId = tr[i].getElementsByTagName("td")[0];
+            const tdTitle = tr[i].getElementsByTagName("td")[1];
+            if (tdId && tdTitle) {
+                const txtId = tdId.textContent || tdId.innerText;
+                const txtTitle = tdTitle.textContent || tdTitle.innerText;
+                tr[i].style.display = (txtId.toLowerCase().includes(filter) || txtTitle.toLowerCase().includes(filter)) ? "" : "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

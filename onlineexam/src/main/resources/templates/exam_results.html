@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Result Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #444;
+            text-align: left;
+        }
+        th {
+            background: #222;
+        }
+        td.correct {
+            background: #0f0a0f2; /* greenish if correct */
+        }
+        td.incorrect {
+            background: #5000002; /* redish if wrong */
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            color: #fff;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border-radius: 25px;
+            text-decoration: none;
+        }
+        a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #ff416c;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Detailed Result</h2>
+<p>Score: <span th:text="${score}"></span> / <span th:text="${total}"></span></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Question</th>
+        <th>Your Answer</th>
+        <th>Correct Answer</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ans : ${answers}">
+        <td th:text="${ans.question}"></td>
+        <td th:text="${ans.selectedAnswer}"></td>
+        <td th:text="${ans.correctAnswer}"></td>
+        <td th:text="${ans.correct} ? '✔️' : '❌'"
+            th:class="${ans.correct} ? 'correct' : 'incorrect'"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/student/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

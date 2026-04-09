@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Questions</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d8cec0, #cbbfae, #b8ab98);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: rgba(245, 240, 232, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #3b3b3b;
+        }
+
+        .question-count {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #5a5148;
+        }
+
+        form label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #3b3b3b;
+        }
+
+        form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #d6d0c8;
+            box-sizing: border-box;
+            background: #faf8f5;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .buttons input {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .buttons input[type="submit"] {
+            background-color: #d8cec0;
+            color: #2f2f2f;
+            transition: 0.3s;
+        }
+
+        .buttons input[type="submit"]:hover {
+            background-color: #c8bba8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Question for Exam ID: <span th:text="${examId}"></span></h2>
+
+    <div class="question-count">
+        Question <span th:text="${currentCount + 1}"></span>
+        of
+        <span th:text="${totalQuestions}"></span>
+    </div>
+
+    <form th:action="@{/admin/add-question}" th:object="${question}" method="post">
+        <input type="hidden" name="examId" th:value="${examId}"/>
+
+        <label>Question Text:</label>
+        <input type="text" th:field="*{questionText}" placeholder="Enter question" required>
+
+        <label>Option A:</label>
+        <input type="text" th:field="*{optionA}" placeholder="Option A" required>
+
+        <label>Option B:</label>
+        <input type="text" th:field="*{optionB}" placeholder="Option B" required>
+
+        <label>Option C:</label>
+        <input type="text" th:field="*{optionC}" placeholder="Option C" required>
+
+        <label>Option D:</label>
+        <input type="text" th:field="*{optionD}" placeholder="Option D" required>
+
+        <label>Correct Answer:</label>
+        <input type="text" th:field="*{correctOption}" placeholder="Correct answer" required>
+
+        <div class="buttons">
+            <div th:if="${currentCount + 1 < totalQuestions}">
+                <input type="submit" value="Save & Next Question">
+            </div>
+
+            <div th:if="${currentCount + 1 >= totalQuestions}">
+                <input type="submit" value="Finish">
+            </div>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Exam - Admin</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/images/takeexam.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        /* Dusky white header */
+        .header {
+            background-color: rgba(235, 228, 220, 0.92);
+            color: #3b3b3b;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Dusky white container */
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background-color: rgba(245, 240, 232, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.25);
+        }
+
+        input[type=text],
+        input[type=number],
+        input[type=submit] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #d6d0c8;
+            box-sizing: border-box;
+        }
+
+        /* Dusky white button */
+        input[type=submit] {
+            background-color: #d8cec0;
+            color: #2f2f2f;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        input[type=submit]:hover {
+            background-color: #c8bba8;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            color: #5a5148;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Create Exam</h1>
+</div>
+
+<div class="container">
+    <form th:action="@{/admin/create-exam}" th:object="${exam}" method="post">
+
+        <label for="title">Exam Title:</label>
+        <input type="text"
+               id="title"
+               th:field="*{title}"
+               placeholder="Enter exam title"
+               required>
+
+        <label for="numQuestions">Number of Questions:</label>
+        <input type="number"
+               id="numQuestions"
+               th:field="*{numQuestions}"
+               placeholder="Total questions"
+               required>
+
+        <input type="submit" value="Create Exam">
+
+    </form>
+
+    <div class="back">
+        <a th:href="@{/admin/dashboard}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>
